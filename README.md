@@ -1,0 +1,38 @@
+# Ellencar
+
+**Ellen Contas A Receber** (e a pagar também). App de contas para celular (PWA), feito de presente de aniversário.
+
+## Rodar no computador
+
+```bash
+npm install
+npm run dev
+```
+
+Abra o endereço que aparecer (ex.: `http://localhost:5173/ellencar/`). Como o `dev` usa `--host`, dá para abrir também no celular, na mesma rede Wi-Fi, pelo endereço "Network".
+
+## Personalizar
+
+- **Mensagem de aniversário:** `src/mensagem.ts`
+- **Cor do tema:** `--cor` e `--cor-escura` no topo de `src/estilo.css` (lembre de trocar também `theme_color` no `vite.config.ts` e no `index.html`)
+- **Ícone:** `public/icon.svg` (e os PNGs gerados a partir dele)
+
+## Publicar (GitHub Pages)
+
+1. O repositório precisa se chamar `ellencar` (ou troque `BASE` em `vite.config.ts`).
+2. No GitHub: **Settings → Pages → Source: GitHub Actions**.
+3. Cada `git push` na branch `main` publica em `https://SEU_USUARIO.github.io/ellencar/`.
+
+## Funcionalidades
+
+- Contas a pagar e a receber, com categoria, pessoa e observações
+- Status: em dia, vence em breve, vence hoje, atrasada, quitada
+- Juros por atraso: simples (multa + mora pro rata, como boleto) ou compostos
+- Registro de pagamento com cálculo automático e valor ajustável
+- Contas mensais (repetidas) e parceladas
+- Resumo do mês com saldo previsto, atrasadas e próximos 7 dias
+- Backup e restauração em JSON (dados ficam só no aparelho)
+
+## Stack
+
+React + Vite + TypeScript, vite-plugin-pwa, Dexie (IndexedDB), React Router (HashRouter).
