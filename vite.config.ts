@@ -7,6 +7,8 @@ const BASE = '/ellencar/'
 
 export default defineConfig({
   base: BASE,
+  server: { allowedHosts: ['.trycloudflare.com'] },
+  preview: { allowedHosts: ['.trycloudflare.com'] },
   plugins: [
     react(),
     VitePWA({

@@ -41,7 +41,9 @@ export default function Pagamento({ conta, onFechar }: { conta: Conta; onFechar:
           {calc.diasAtraso > 0 && (
             <>
               <dt>Atraso</dt>
-              <dd>{calc.diasAtraso} dia{calc.diasAtraso > 1 ? 's' : ''}</dd>
+              <dd>
+                {calc.diasAtraso} dia{calc.diasAtraso > 1 ? 's' : ''}
+              </dd>
             </>
           )}
           {calc.multa > 0 && (
@@ -74,7 +76,9 @@ export default function Pagamento({ conta, onFechar }: { conta: Conta; onFechar:
         </label>
 
         <div className="acoes">
-          <button className="botao" onClick={onFechar}>Cancelar</button>
+          <button className="botao" onClick={onFechar}>
+            Cancelar
+          </button>
           <button className="botao primario" onClick={confirmar} disabled={valor === null || !data}>
             Confirmar
           </button>
