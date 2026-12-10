@@ -29,6 +29,8 @@ describe('lerReais', () => {
     ['0', 0],
     // vários pontos sem vírgula = separador de milhar
     ['1.234.567', 123_456_700],
+    // sem vírgula, ponto seguido de exatamente 3 dígitos = separador de milhar
+    ['1.234', 123_400],
     // ponto flutuante: 0,29 × 100 = 28,999… → arredonda para 29
     ['0,29', 29],
     // mais de duas casas: arredonda ao centavo
