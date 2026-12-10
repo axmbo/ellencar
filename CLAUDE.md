@@ -41,6 +41,9 @@ src/
 ## Regras de negócio
 
 - **Valores sempre em centavos** (inteiros). Nunca somar `float` de reais.
+- Valor digitado (`lerReais`): com vírgula, ela é o decimal e os pontos são milhar (`1.234,56`). Sem vírgula,
+  ponto seguido de exatamente 3 dígitos é milhar (`1.234` = mil duzentos e trinta e quatro reais) e os demais
+  são decimal (`1234.56`, `12.5`).
 - **Datas sempre `'AAAA-MM-DD'`** em fuso local; use as funções de `datas.ts`.
 - Juros por conta, três modos:
   - `nenhum`
@@ -70,9 +73,11 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 
 ## Publicação
 
-- `BASE` vem de `process.env.BASE_PATH` (padrão `/`). Netlify/Cloudflare/Vercel usam `/`.
+- Repositório: https://github.com/axmbo/ellencar (público). Site: http://www.axmbo.dev/ellencar/ (GitHub Pages com o domínio da conta).
+- `BASE` é fixo em `vite.config.ts` (`'/ellencar/'`) e precisa ser igual ao nome do repositório. Para publicar na raiz
+  (Netlify/Cloudflare/Vercel), troque para `'/'`.
 - CI: `.github/workflows/ci.yml` roda lint, typecheck e testes a cada push (qualquer branch).
-- GitHub Pages: `.github/workflows/deploy.yml` define `BASE_PATH=/<nome-do-repo>/` e publica a cada push na `main` (ativar **Settings → Pages → Source: GitHub Actions**).
+- GitHub Pages: `.github/workflows/deploy.yml` publica a cada push na `main` (Pages já ativado com **Source: GitHub Actions**).
 - `server.allowedHosts`/`preview.allowedHosts` liberam `.trycloudflare.com` para prévias via túnel.
 
 ## Cuidados
@@ -84,9 +89,8 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 
 ## Próximos passos (backlog)
 
-1. Publicar o repositório (GitHub ou GitLab) e o site (Netlify ou GitHub Pages)
-2. Testes com Vitest: `juros.ts`, `datas.ts`, `dinheiro.ts` primeiro (lógica pura); depois componentes com Testing Library
-3. Lint (ESLint flat config + typescript-eslint + react-hooks) e Prettier; script `npm run lint`
-4. CI: rodar lint, typecheck e testes em cada push/PR
-5. Documentação: README para usuária (como instalar, fazer backup) e para dev
-6. v1.1: busca, gráfico de gastos por categoria
+1. Testes de componentes com Testing Library (+ IndexedDB falso); começar pela regressão do `ContaForm`
+   ("Desfazer" pagamento na edição não pode apagar o que foi digitado)
+2. Deploy só depois do CI: o `deploy.yml` hoje publica sem rodar lint e testes
+3. Documentação: README para usuária (como instalar, fazer backup)
+4. v1.1: busca, gráfico de gastos por categoria
