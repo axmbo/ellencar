@@ -13,13 +13,16 @@ Abra o endereço que aparecer (ex.: `http://localhost:5173/ellencar/`). Como o `
 
 ## Desenvolvimento
 
-| Comando          | O que faz                                                                                     |
-| ---------------- | --------------------------------------------------------------------------------------------- |
-| `npm run lint`   | ESLint (flat config: `@eslint/js`, `typescript-eslint`, `react-hooks`) e checagem do Prettier |
-| `npm run format` | Formata o código com o Prettier (sem ponto e vírgula, aspas simples, 120 colunas)             |
-| `npm test`       | Roda os testes uma vez com o Vitest (`npm run test:watch` fica observando)                    |
+| Comando             | O que faz                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `npm run lint`      | ESLint (flat config: `@eslint/js`, `typescript-eslint`, `react-hooks`) e checagem do Prettier |
+| `npm run format`    | Formata o código com o Prettier (sem ponto e vírgula, aspas simples, 120 colunas)             |
+| `npm run typecheck` | Checa os tipos com `tsc -b` (app e arquivos de configuração)                                  |
+| `npm test`          | Roda os testes uma vez com o Vitest (`npm run test:watch` fica observando)                    |
 
 O ESLint não opina sobre formatação (usa `eslint-config-prettier`); quem formata é o Prettier, com a configuração em `.prettierrc.json`.
+
+O workflow `.github/workflows/ci.yml` roda lint, typecheck e testes no GitHub Actions a cada push, em qualquer branch.
 
 Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `America/Sao_Paulo` (definido em `vitest.config.ts`), para o resultado não depender do fuso da máquina. O fuso tem horário de verão no histórico (até 2019), o que permite testar as funções de data nos dias em que a meia-noite não existiu.
 

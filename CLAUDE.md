@@ -61,6 +61,7 @@ npm run preview   # serve o build
 npm run deploy    # build + gh-pages (alternativa ao workflow)
 npm run lint      # ESLint + prettier --check
 npm run format    # Prettier --write
+npm run typecheck # tsc -b (app + config)
 npm test          # Vitest (fuso fixo America/Sao_Paulo, ver vitest.config.ts)
 ```
 
@@ -70,6 +71,7 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 ## Publicação
 
 - `BASE` vem de `process.env.BASE_PATH` (padrão `/`). Netlify/Cloudflare/Vercel usam `/`.
+- CI: `.github/workflows/ci.yml` roda lint, typecheck e testes a cada push (qualquer branch).
 - GitHub Pages: `.github/workflows/deploy.yml` define `BASE_PATH=/<nome-do-repo>/` e publica a cada push na `main` (ativar **Settings → Pages → Source: GitHub Actions**).
 - `server.allowedHosts`/`preview.allowedHosts` liberam `.trycloudflare.com` para prévias via túnel.
 
