@@ -12,7 +12,7 @@ export function lerReais(texto: string): number | null {
   if (!t) return null
   if (t.includes(',')) {
     t = t.replace(/\./g, '').replace(',', '.')
-  } else if ((t.match(/\./g) || []).length > 1) {
+  } else if ((t.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(t)) {
     t = t.replace(/\./g, '')
   }
   const n = Number(t)
