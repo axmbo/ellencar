@@ -12,4 +12,8 @@ describe('destinoHttps', () => {
       expect(destinoHttps(url)).toBeNull()
     },
   )
+
+  it('site publicado já em https não redireciona', () => {
+    expect(destinoHttps('https://www.axmbo.dev/ellencar/')).toBeNull()
+  })
 })
