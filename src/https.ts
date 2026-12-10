@@ -4,6 +4,7 @@ export const HOST_PUBLICADO = 'www.axmbo.dev'
 
 /** URL para onde redirecionar, ou null se a página já está onde deve. */
 export function destinoHttps(url: string): string | null {
-  if (new URL(url).hostname !== HOST_PUBLICADO) return null
+  const u = new URL(url)
+  if (u.hostname !== HOST_PUBLICADO || u.protocol !== 'http:') return null
   return url.replace(/^http:/, 'https:')
 }
