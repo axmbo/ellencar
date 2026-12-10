@@ -17,7 +17,7 @@ Depois de instalado, funciona até sem internet.
 ### Instalar no iPhone
 
 1. Abra o endereço acima no **Safari**.
-2. Toque no botão **Compartilhar** (o quadrado com uma seta para cima ⬆️). Se ele não estiver na barra de baixo, toque
+2. Toque no botão **Compartilhar** (o quadrado com uma seta para cima). Se ele não estiver na barra de baixo, toque
    antes em **•••**.
 3. Role a lista e toque em **Adicionar à Tela de Início**. Se aparecer a opção **Abrir como App Web**, deixe ligada.
 4. Toque em **Adicionar**. O ícone roxo do Ellencar aparece na tela de início.
@@ -41,8 +41,8 @@ mensagem de aniversário 🎁**.
 
 **As três abas, embaixo:**
 
-- **Resumo:** quanto há a receber e a pagar no mês, o saldo previsto, as contas atrasadas e as que vencem nos próximos 7
-  dias.
+- **Resumo:** quanto há a receber e a pagar no mês e o saldo previsto. Abaixo, as contas atrasadas e as que vencem nos
+  próximos 7 dias, de qualquer mês.
 - **Contas:** todas as contas do mês. Use as setas **‹ ›** para trocar de mês; tocar no nome do mês volta para o mês
   atual.
 - **Ajustes:** backup, instruções de instalação e a mensagem de aniversário.
@@ -71,7 +71,7 @@ poucos dias ou há quantos dias está atrasada. Vale dar uma olhada no Resumo de
 ### Backup: guarde uma cópia das suas contas
 
 As contas ficam guardadas **só no seu celular**, em nenhum outro lugar. Se o celular for perdido, trocado ou
-formatado, ou se o app for apagado, as contas vão junto. O backup é a cópia que evita isso.
+formatado (ou, no iPhone, se o app for apagado), as contas vão junto. O backup é a cópia que evita isso.
 
 **Fazer o backup:** em **Ajustes**, toque em **Fazer backup agora**. Escolha onde guardar o arquivo:
 
@@ -85,15 +85,17 @@ muitas contas de uma vez.
 **Restaurar (ou passar para outro celular):**
 
 1. Instale o Ellencar no celular novo, como explicado acima.
-2. Deixe o arquivo de backup acessível nele (pelo iCloud, Drive, e-mail ou WhatsApp).
+2. Deixe o arquivo de backup guardado no celular novo. No iPhone, ele precisa estar no app **Arquivos** (ou no iCloud
+   Drive): se veio por WhatsApp ou e-mail, abra o anexo e salve em Arquivos antes. No Android, vale o Drive ou a pasta
+   Downloads.
 3. Em **Ajustes**, toque em **Restaurar um backup** e escolha o arquivo.
 4. Toque em **Substituir e restaurar**. Atenção: as contas que já estiverem no app são **trocadas** pelas do backup.
 
 ### Cuidados
 
 - **Não apague o ícone do Ellencar sem ter um backup recente.** No iPhone, apagar o ícone apaga as contas.
-- No Android, **não limpe os dados do Chrome** (nem os "dados de sites") sem ter um backup recente: as contas do app
-  ficam guardadas junto com eles.
+- No Android, **não limpe os dados de sites do Chrome** (nem "cookies e dados de sites") sem ter um backup recente: as
+  contas do app ficam guardadas junto com eles. Limpar só o cache não apaga nada.
 - As atualizações do app chegam sozinhas, quando você abre com internet. Não precisa fazer nada.
 
 Qualquer dúvida, é só chamar o Alexandre. 💜
@@ -159,4 +161,5 @@ Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `Ame
 
 ### Stack
 
-React + Vite + TypeScript, vite-plugin-pwa, Dexie (IndexedDB), React Router (HashRouter).
+PWA instalável e offline, sem backend. React + Vite + TypeScript, vite-plugin-pwa, Dexie (IndexedDB), React Router
+(HashRouter).
