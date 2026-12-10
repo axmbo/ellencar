@@ -6,5 +6,6 @@ export const HOST_PUBLICADO = 'www.axmbo.dev'
 export function destinoHttps(url: string): string | null {
   const u = new URL(url)
   if (u.hostname !== HOST_PUBLICADO || u.protocol !== 'http:') return null
-  return url.replace(/^http:/, 'https:')
+  u.protocol = 'https:'
+  return u.href
 }
