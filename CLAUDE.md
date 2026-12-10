@@ -98,5 +98,4 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 
 1. Testes de componentes com Testing Library (+ IndexedDB falso); começar pela regressão do `ContaForm`
    ("Desfazer" pagamento na edição não pode apagar o que foi digitado)
-2. Documentação: README para usuária (como instalar, fazer backup)
-3. v1.1: busca, gráfico de gastos por categoria
+2. v1.1: busca, gráfico de gastos por categoria
