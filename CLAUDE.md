@@ -59,7 +59,13 @@ npm run dev       # servidor de desenvolvimento (--host)
 npm run build     # tsc -b && vite build
 npm run preview   # serve o build
 npm run deploy    # build + gh-pages (alternativa ao workflow)
+npm run lint      # ESLint + prettier --check
+npm run format    # Prettier --write
+npm test          # Vitest (fuso fixo America/Sao_Paulo, ver vitest.config.ts)
 ```
+
+TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `tsconfig.node.json`
+(`vite.config.ts`, `vitest.config.ts`, tipos do Node); `tsc -b` checa os dois.
 
 ## Publicação
 
