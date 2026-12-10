@@ -44,7 +44,20 @@ export function navegarMes(mes: string, delta: number): string {
   return mesDe(somarMeses(`${mes}-01`, delta))
 }
 
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const MESES = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+]
 
 export function nomeMes(mes: string): string {
   const [a, m] = mes.split('-').map(Number)

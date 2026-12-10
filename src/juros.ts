@@ -13,7 +13,10 @@ export interface CalculoJuros {
  * - simples (boleto): multa única + juros de mora pro rata die (taxa mensal / 30 por dia)
  * - composto: multa única + valor × ((1 + taxa)^(dias/30) − 1)
  */
-export function calcularJuros(conta: Pick<Conta, 'valor' | 'vencimento' | 'juros'>, dataPagamento: string = hojeISO()): CalculoJuros {
+export function calcularJuros(
+  conta: Pick<Conta, 'valor' | 'vencimento' | 'juros'>,
+  dataPagamento: string = hojeISO(),
+): CalculoJuros {
   const diasAtraso = Math.max(0, diasEntre(conta.vencimento, dataPagamento))
   const { modo, multaPct, jurosMesPct } = conta.juros
   if (modo === 'nenhum' || diasAtraso === 0) {

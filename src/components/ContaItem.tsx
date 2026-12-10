@@ -20,7 +20,9 @@ export default function ContaItem({ conta, onPagar }: { conta: Conta; onPagar: (
   const dias = diasEntre(hojeISO(), conta.vencimento)
   const rotulo =
     sit === 'paga'
-      ? conta.tipo === 'pagar' ? `paga em ${dataCurta(conta.pagoEm!)}` : `recebida em ${dataCurta(conta.pagoEm!)}`
+      ? conta.tipo === 'pagar'
+        ? `paga em ${dataCurta(conta.pagoEm!)}`
+        : `recebida em ${dataCurta(conta.pagoEm!)}`
       : sit === 'breve'
         ? `vence em ${dias} dia${dias > 1 ? 's' : ''}`
         : sit === 'atrasada'

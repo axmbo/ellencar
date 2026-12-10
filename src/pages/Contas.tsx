@@ -52,11 +52,15 @@ export default function Contas() {
         <p className="vazio">Nenhuma conta neste mês.</p>
       ) : (
         <ul className="lista">
-          {visiveis.map((c) => <ContaItem key={c.id} conta={c} onPagar={setPagando} />)}
+          {visiveis.map((c) => (
+            <ContaItem key={c.id} conta={c} onPagar={setPagando} />
+          ))}
         </ul>
       )}
 
-      <Link className="fab" to="/nova" aria-label="Nova conta">+</Link>
+      <Link className="fab" to="/nova" aria-label="Nova conta">
+        +
+      </Link>
       {pagando && <Pagamento conta={pagando} onFechar={() => setPagando(null)} />}
     </>
   )

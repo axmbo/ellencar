@@ -24,13 +24,16 @@ export default function App() {
         </main>
         <nav className="abas">
           <NavLink to="/" end>
-            <IconeResumo />Resumo
+            <IconeResumo />
+            Resumo
           </NavLink>
           <NavLink to="/contas">
-            <IconeContas />Contas
+            <IconeContas />
+            Contas
           </NavLink>
           <NavLink to="/ajustes">
-            <IconeAjustes />Ajustes
+            <IconeAjustes />
+            Ajustes
           </NavLink>
         </nav>
         {mostrarBoasVindas && <BoasVindas onFechar={() => setMostrarBoasVindas(false)} />}

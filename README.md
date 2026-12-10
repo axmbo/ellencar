@@ -11,6 +11,15 @@ npm run dev
 
 Abra o endereço que aparecer (ex.: `http://localhost:5173/ellencar/`). Como o `dev` usa `--host`, dá para abrir também no celular, na mesma rede Wi-Fi, pelo endereço "Network".
 
+## Desenvolvimento
+
+| Comando          | O que faz                                                                                     |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| `npm run lint`   | ESLint (flat config: `@eslint/js`, `typescript-eslint`, `react-hooks`) e checagem do Prettier |
+| `npm run format` | Formata o código com o Prettier (sem ponto e vírgula, aspas simples, 120 colunas)             |
+
+O ESLint não opina sobre formatação (usa `eslint-config-prettier`); quem formata é o Prettier, com a configuração em `.prettierrc.json`.
+
 ## Personalizar
 
 - **Mensagem de aniversário:** `src/mensagem.ts`

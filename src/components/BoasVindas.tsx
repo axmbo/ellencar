@@ -23,7 +23,9 @@ export default function BoasVindas({ onFechar }: { onFechar: () => void }) {
   return (
     <div className="boas-vindas" role="dialog" aria-modal="true">
       <div className="cartao-presente">
-        <div className="confete" aria-hidden="true">🎂</div>
+        <div className="confete" aria-hidden="true">
+          🎂
+        </div>
         <h1>{MENSAGEM_ANIVERSARIO.titulo}</h1>
         {MENSAGEM_ANIVERSARIO.texto.map((p, i) => (
           <p key={i}>{p}</p>

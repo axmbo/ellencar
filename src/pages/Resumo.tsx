@@ -67,7 +67,9 @@ export default function Resumo() {
       {todas.length === 0 && (
         <div className="vazio">
           <p>Nenhuma conta ainda.</p>
-          <Link className="botao primario" to="/nova">Cadastrar a primeira conta</Link>
+          <Link className="botao primario" to="/nova">
+            Cadastrar a primeira conta
+          </Link>
         </div>
       )}
 
@@ -75,7 +77,9 @@ export default function Resumo() {
         <section>
           <h2 className="secao alerta">Atrasadas ({atrasadas.length})</h2>
           <ul className="lista">
-            {atrasadas.map((c) => <ContaItem key={c.id} conta={c} onPagar={setPagando} />)}
+            {atrasadas.map((c) => (
+              <ContaItem key={c.id} conta={c} onPagar={setPagando} />
+            ))}
           </ul>
         </section>
       )}
@@ -84,12 +88,16 @@ export default function Resumo() {
         <section>
           <h2 className="secao">Próximos 7 dias</h2>
           <ul className="lista">
-            {proximas.map((c) => <ContaItem key={c.id} conta={c} onPagar={setPagando} />)}
+            {proximas.map((c) => (
+              <ContaItem key={c.id} conta={c} onPagar={setPagando} />
+            ))}
           </ul>
         </section>
       )}
 
-      <Link className="fab" to="/nova" aria-label="Nova conta">+</Link>
+      <Link className="fab" to="/nova" aria-label="Nova conta">
+        +
+      </Link>
       {pagando && <Pagamento conta={pagando} onFechar={() => setPagando(null)} />}
     </>
   )
