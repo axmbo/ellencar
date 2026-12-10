@@ -76,8 +76,10 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 - Repositório: https://github.com/axmbo/ellencar (público). Site: http://www.axmbo.dev/ellencar/ (GitHub Pages com o domínio da conta).
 - `BASE` é fixo em `vite.config.ts` (`'/ellencar/'`) e precisa ser igual ao nome do repositório. Para publicar na raiz
   (Netlify/Cloudflare/Vercel), troque para `'/'`.
-- CI: `.github/workflows/ci.yml` roda lint, typecheck e testes a cada push (qualquer branch).
-- GitHub Pages: `.github/workflows/deploy.yml` publica a cada push na `main` (Pages já ativado com **Source: GitHub Actions**).
+- CI: `.github/workflows/ci.yml` roda lint, typecheck e testes a cada push nas outras branches. Na `main`, quem o chama
+  é o `deploy.yml` (reusable workflow).
+- GitHub Pages: `.github/workflows/deploy.yml` publica a cada push na `main`, só se o CI passar (Pages já ativado com
+  **Source: GitHub Actions**).
 - `server.allowedHosts`/`preview.allowedHosts` liberam `.trycloudflare.com` para prévias via túnel.
 
 ## Cuidados
@@ -91,6 +93,5 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 
 1. Testes de componentes com Testing Library (+ IndexedDB falso); começar pela regressão do `ContaForm`
    ("Desfazer" pagamento na edição não pode apagar o que foi digitado)
-2. Deploy só depois do CI: o `deploy.yml` hoje publica sem rodar lint e testes
-3. Documentação: README para usuária (como instalar, fazer backup)
-4. v1.1: busca, gráfico de gastos por categoria
+2. Documentação: README para usuária (como instalar, fazer backup)
+3. v1.1: busca, gráfico de gastos por categoria

@@ -1,7 +1,10 @@
 name: CI
 
 on:
+  # Na main, o CI roda como etapa do deploy.yml (workflow_call), para não rodar duas vezes.
   push:
+    branches-ignore: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:

@@ -22,7 +22,7 @@ Abra o endereço que aparecer (ex.: `http://localhost:5173/ellencar/`). Como o `
 
 O ESLint não opina sobre formatação (usa `eslint-config-prettier`); quem formata é o Prettier, com a configuração em `.prettierrc.json`.
 
-O workflow `.github/workflows/ci.yml` roda lint, typecheck e testes no GitHub Actions a cada push, em qualquer branch.
+O workflow `.github/workflows/ci.yml` roda lint, typecheck e testes no GitHub Actions a cada push. Na `main`, ele roda como primeira etapa do deploy: se falhar, nada é publicado.
 
 Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `America/Sao_Paulo` (definido em `vitest.config.ts`), para o resultado não depender do fuso da máquina. O fuso tem horário de verão no histórico (até 2019), o que permite testar as funções de data nos dias em que a meia-noite não existiu.
 
@@ -36,7 +36,7 @@ Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `Ame
 
 1. O repositório precisa se chamar `ellencar` (ou troque `BASE` em `vite.config.ts`).
 2. No GitHub: **Settings → Pages → Source: GitHub Actions**.
-3. Cada `git push` na branch `main` publica em `https://SEU_USUARIO.github.io/ellencar/`.
+3. Cada `git push` na branch `main` roda lint, typecheck e testes e, se passarem, publica em `https://SEU_USUARIO.github.io/ellencar/`.
 
 ## Funcionalidades
 
