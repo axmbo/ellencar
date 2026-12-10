@@ -37,6 +37,7 @@ Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `Ame
 1. O repositório precisa se chamar `ellencar` (ou troque `BASE` em `vite.config.ts`).
 2. No GitHub: **Settings → Pages → Source: GitHub Actions**.
 3. Cada `git push` na branch `main` roda lint, typecheck e testes e, se passarem, publica em `https://SEU_USUARIO.github.io/ellencar/`.
+4. Se o site abrir em `http://`, o app redireciona para `https://` (`src/https.ts`; troque `HOST_PUBLICADO` se usar outro domínio). Os dados ficam no navegador por origem, e `http` e `https` são origens diferentes.
 
 ## Funcionalidades
 

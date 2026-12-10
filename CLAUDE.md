@@ -26,13 +26,14 @@ Backup manual em JSON (exportar/importar em Ajustes) — é também a forma de p
 
 ```
 src/
-  main.tsx            registra o service worker e pede storage persistente
+  main.tsx            redireciona para https, registra o service worker e pede storage persistente
   App.tsx             rotas + abas inferiores + boas-vindas
   db.ts               tipos (Conta, Juros) e schema Dexie
   juros.ts            calcularJuros, situacao, valorAtual  ← regra de negócio principal
   datas.ts            datas como texto 'AAAA-MM-DD' no fuso local (nunca usar Date ISO/UTC)
   dinheiro.ts         valores em CENTAVOS (inteiros); parse/format pt-BR
   backup.ts           exportar (Web Share API ou download) / restaurar
+  https.ts            destinoHttps: para onde redirecionar quando o site publicado abre em http
   mensagem.ts         texto da mensagem de aniversário (aprovado, não mudar sem pedir)
   components/         ContaItem, Pagamento (bottom sheet), MesNav, BoasVindas, Icones
   pages/              Resumo, Contas, ContaForm, Ajustes
@@ -73,7 +74,11 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 
 ## Publicação
 
-- Repositório: https://github.com/axmbo/ellencar (público). Site: http://www.axmbo.dev/ellencar/ (GitHub Pages com o domínio da conta).
+- Repositório: https://github.com/axmbo/ellencar (público). Site: https://www.axmbo.dev/ellencar/ (GitHub Pages com o domínio da conta).
+- O Pages não força HTTPS neste repositório (a API recusa: certificado ainda inexistente). Por isso o app, antes de
+  montar, troca `http:` por `https:` quando o host é `www.axmbo.dev` (`src/https.ts`): `http` e `https` são origens
+  diferentes (IndexedDB separado, dados pareceriam sumir) e o PWA só instala em `https`. `localhost` e IPs da rede
+  local continuam em `http` para o `npm run dev`.
 - `BASE` é fixo em `vite.config.ts` (`'/ellencar/'`) e precisa ser igual ao nome do repositório. Para publicar na raiz
   (Netlify/Cloudflare/Vercel), troque para `'/'`.
 - CI: `.github/workflows/ci.yml` roda lint, typecheck e testes a cada push nas outras branches. Na `main`, quem o chama
