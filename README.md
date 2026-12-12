@@ -129,7 +129,7 @@ O ESLint não opina sobre formatação (usa `eslint-config-prettier`); quem form
 O workflow `.github/workflows/ci.yml` roda lint, typecheck e testes no GitHub Actions a cada push. Na `main`, ele roda
 como primeira etapa do deploy: se falhar, nada é publicado.
 
-Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `America/Sao_Paulo` (definido em
+Os testes ficam ao lado do código (`src/**/*.test.{ts,tsx}`) e rodam sempre no fuso `America/Sao_Paulo` (definido em
 `vitest.config.ts`), para o resultado não depender do fuso da máquina. O fuso tem horário de verão no histórico (até
 2019), o que permite testar as funções de data nos dias em que a meia-noite não existiu.
 
