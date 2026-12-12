@@ -133,6 +133,15 @@ Os testes ficam ao lado do código (`src/*.test.ts`) e rodam sempre no fuso `Ame
 `vitest.config.ts`), para o resultado não depender do fuso da máquina. O fuso tem horário de verão no histórico (até
 2019), o que permite testar as funções de data nos dias em que a meia-noite não existiu.
 
+Há dois tipos de teste, separados em dois projetos do Vitest (`vitest.config.ts`):
+
+- **Unidade** (`src/**/*.test.ts`): funções puras, rodando no Node.
+- **Componentes** (`src/**/*.test.tsx`): telas do React com
+  [Testing Library](https://testing-library.com/docs/react-testing-library/intro/), num DOM simulado (jsdom), e
+  IndexedDB falso ([`fake-indexeddb`](https://github.com/dumbmatter/fakeIndexedDB)). O banco é zerado antes de cada
+  teste (`src/teste/componentes.ts`). Os testes interagem como a usuária: acham elementos pelo texto ou rótulo
+  visível e usam `user-event` para clicar e digitar.
+
 ### Personalizar
 
 - **Mensagem de aniversário:** `src/mensagem.ts`
