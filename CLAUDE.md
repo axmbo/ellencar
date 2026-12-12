@@ -37,6 +37,7 @@ src/
   mensagem.ts         texto da mensagem de aniversário (aprovado, não mudar sem pedir)
   components/         ContaItem, Pagamento (bottom sheet), MesNav, BoasVindas, Icones
   pages/              Resumo, Contas, ContaForm, Ajustes
+  teste/componentes.ts  preparo dos testes de componentes (IndexedDB falso zerado a cada teste)
 ```
 
 ## Regras de negócio
@@ -67,6 +68,7 @@ npm run lint      # ESLint + prettier --check
 npm run format    # Prettier --write
 npm run typecheck # tsc -b (app + config)
 npm test          # Vitest (fuso fixo America/Sao_Paulo, ver vitest.config.ts)
+                  # projetos: 'unidade' (*.test.ts, Node) e 'componentes' (*.test.tsx, jsdom + fake-indexeddb)
 ```
 
 TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `tsconfig.node.json`
@@ -96,6 +98,6 @@ TypeScript em dois projetos: `tsconfig.app.json` (src, tipos de navegador) e `ts
 
 ## Próximos passos (backlog)
 
-1. Testes de componentes com Testing Library (+ IndexedDB falso); começar pela regressão do `ContaForm`
-   ("Desfazer" pagamento na edição não pode apagar o que foi digitado)
+1. Mais testes de componentes (a infraestrutura e a regressão do "Desfazer" no `ContaForm` já existem):
+   registrar pagamento, exclusão de série, restaurar backup
 2. v1.1: busca, gráfico de gastos por categoria
